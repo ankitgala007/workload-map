@@ -91,11 +91,12 @@ var _ = Describe("KartaValidator", func() {
 		})
 
 		Context("with metadataPath but no podSpecPath", func() {
-			It("should reject the invalid spec definition", func() {
-				baseKarta.Spec.StructureDefinition.RootComponent.SpecDefinition.MetadataPath = ptr.To(".metadata")
+			It("should accept a component that only reads metadata", func() {
+				baseKarta.Spec.StructureDefinition.RootComponent.SpecDefinition = &SpecDefinition{
+					MetadataPath: ptr.To(".spec.template.metadata"),
+				}
 
-				err := validator.Validate()
-				Expect(err).To(MatchError(ContainSubstring("metadataPath requires podSpecPath")))
+				Expect(validator.Validate()).To(Succeed())
 			})
 		})
 
